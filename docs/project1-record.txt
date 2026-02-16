@@ -1,0 +1,88 @@
+Script started on 2026-02-03 12:09:15+00:00 [TERM="linux" TTY="/dev/pts/0" COLUMNS="160" LINES="50"]
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ whoami
+[?2004lsafaf
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo useradd user1
+[?2004l[sudo] password for safaf: 
+useradd: user 'user1' already exists
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo user[K[K[K[K[K[K[K[K[Ksudo mkdir /hime[K[K[Kome/user1
+[?2004lmkdir: cannot create directory ‘/home/user1’: File exists
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo useradd [K[K[K[K[Kdel[K[K[Krdel -r user1
+[?2004luserdel: user1 mail spool (/var/mail/user1) not found
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ id user1
+[?2004lid: ‘user1’: no such user
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo useradd user1
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo mkdir /home/user1
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo chown user1:user1 /home/user1
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ suds[Ko passwd user1
+[?2004lNew password: 
+Retype new password: 
+passwd: password updated successfully
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ id user1
+[?2004luid=1003(user1) gid=1004(user1) groups=1004(user1)
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo groupadd devops
+[?2004lgroupadd: group 'devops' already exists
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ getent group devops
+[?2004ldevops:x:1001:user2
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo groupdel devops[K[K[K[K[K[K[K[K[K[K[K[K[K[K[Kdeluser user2 devops
+[?2004linfo: Removing user `user2' from group `devops' ...
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ get[K[K[Ksudo deluser user2 devops[6Pgetent group[C[C[C[C[C[C[C
+[?2004ldevops:x:1001:
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo groupdel devops
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ get[K[K[Ksudo groupdel devops[1Pgetent group[C[C[C[C[C[C[C
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo groupadd devops
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo usermod -aG devops safaf
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo usermod -aG devops safaf[K[K[K[K[Kuser1
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ groups safaf
+[?2004lsafaf : safaf adm cdrom sudo dip plugdev lxd devops
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ groups user1
+[?2004luser1 : user1 devops
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo mkdir /shared_data
+[?2004lmkdir: cannot create directory ‘/shared_data’: File exists
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ ls -ld /shared_data
+[?2004ldrwxrws--- 2 safaf 1001 4096 Feb  2 18:29 [0m[01;34m/shared_data[0m
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ ls /shared [K_data
+[?2004lproject-terminal-log.txt  typescript  user1_file.txt
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo rm -r /shared_data
+[?2004l[sudo] password for safaf: 
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo rm -r /shared_data[8Pls[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004lls: cannot access '/shared_data': No such file or directory
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ s[Kls /shared_data[8@sudo rm -r[C[C[C[C[C[C[C[C[C[C[C[C[C[8Pls[C[C[C[C[C[C[C[C[C[C[C[C[C[8@sudo rm -r[C[C[C[C[C[C[C[C[C[C[C[C[C[8Pls[C[C[C[C[C[C[C[C[C[C[C[C[C-ld /shared_data[4@sudo mkdir[C[C[C[C[C[C[C[C[C[C[C[C[C
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo chown safaf:devops /shared_data
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo chmod 2770 /shared_data
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo chmod 2770 /shared_data[8@own safaf:devops[C[C[C[C[C[C[C[C[C[C[C[C[C[13Pmkdir[C[C[C[C[C[C[C[C[C[C[C[C[C[8Pls[C[C[C[C[C[C[C[C[C[C[C[C[C[8@sudo rm -r[C[C[C[C[C[C[C[C[C[C[C[C[C[8Pls[C[C[C[C[C[C[C[C[C[C[C[C[C-ld /shared_data
+[?2004ldrwxrws--- 2 safaf devops 4096 Feb  3 12:58 [0m[01;34m/shared_data[0m
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ ^[[D[K[K[Ksu - user1
+[?2004lPassword: 
+$ cg d /shared_data
+$ touch testfile_user1.txt
+$ ls
+testfile_user1.txt
+$ exit
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo useradd testuser
+[?2004l[sudo] password for safaf: 
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo passwd testuser
+[?2004lNew password: 
+Retype new password: 
+passwd: password updated successfully
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ su - testuser
+[?2004lPassword: 
+su: warning: cannot change directory to /home/testuser: No such file or directory
+$ whoami
+testuser
+$ exit
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo mkdir /home/testuser
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo chown testuser:testuser /home/testuser
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ sudo chmod 700 /home/testuser
+[?2004l[?2004hsafaf@ubuntu-server:~/project1-linux-users$ su - testuser
+[?2004lPassword: 
+$ pwd
+/home/testuser
+$ whoami
+testuser
+$ cd /shared_data
+-sh: 3: cd: can't cd to /shared_data
+$ exit
+[?2004hsafaf@ubuntu-server:~/project1-linux-users$ exit
+[?2004lexit
+
+Script done on 2026-02-03 13:56:49+00:00 [COMMAND_EXIT_CODE="2"]
